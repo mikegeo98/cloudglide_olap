@@ -116,6 +116,10 @@ class SimulationConfig:
     shuffle_percentage_min: float = 0.1
     shuffle_percentage_max: float = 0.35
 
+    # Reproducibility: the global `random` module is reseeded with this value
+    # at the start of every simulation run (spot interrupts, cache-tier draws).
+    random_seed: int = 42
+
     # Interrupt parameters
     interrupt_probability: float = 0.01
     interrupt_duration: int = 6000  # seconds

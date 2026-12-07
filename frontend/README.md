@@ -29,8 +29,10 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Local use only
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This frontend is meant to run on your own machine only. Do not deploy it to a public server.
+When you run a simulation, [`lib/exec_shell_cmd.ts`](lib/exec_shell_cmd.ts) saves the
+uploaded CSV and JSON into the repository and starts `python main.py` through a shell. The
+scenario names from the uploaded JSON go into that shell command unescaped, so anyone who
+can reach the app could run commands on the host.

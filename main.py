@@ -4,7 +4,7 @@ import sys
 import json
 import logging
 import itertools
-from typing import Tuple, Dict, List
+from typing import Tuple, Dict, List, Optional
 from cloudglide.simulation_runner import run_simulation, SimulationRun
 from cloudglide.config import SimulationConfig, ArchitectureType
 
@@ -348,7 +348,7 @@ def build_runs_for_scenario(
 
     return runs
 
-def parse_arguments() -> Tuple[str, str, str, bool, str]:
+def parse_arguments() -> Tuple[str, str, str, bool, str, Optional[int]]:
     """
     Parse command-line arguments.
     """
@@ -360,10 +360,11 @@ def parse_arguments() -> Tuple[str, str, str, bool, str]:
     parser.add_argument('--benchmark', action='store_true', help='Enable benchmarking mode.')
     parser.add_argument('--benchmark_file', type=str, default='benchmark_data.json', help='Path to the benchmark data JSON file.')
     parser.add_argument('--output_prefix', type=str, default='cloudglide/output_simulation/simulation', help='Prefix for output files.')
+    parser.add_argument('--seed', type=int, default=None, help='Random seed (overrides random_seed from the JSON / config default of 42).')
 
     args = parser.parse_args()
 
-    return args.test_case_keyword, args.json_file_path, args.output_prefix, args.benchmark, args.benchmark_file
+    return args.test_case_keyword, args.json_file_path, args.output_prefix, args.benchmark, args.benchmark_file, args.seed
 
 
 def compare_results(simulation_time: float, expected_time: float, tolerance: float = 0.05) -> bool:
@@ -398,7 +399,7 @@ def main():
     )
 
     # Parse command-line arguments
-    test_case_keyword, json_file_path, output_prefix, benchmark_mode, benchmark_file_path= parse_arguments()
+    test_case_keyword, json_file_path, output_prefix, benchmark_mode, benchmark_file_path, seed = parse_arguments()
 
     # Load test cases using the new flattened schema
     defaults, scenarios = load_test_cases(json_file_path)
@@ -410,6 +411,8 @@ def main():
 
     scenario = scenarios[test_case_keyword]
     base_config, default_sched_policy, default_scaling_policy = build_base_config(defaults)
+    if seed is not None:
+        base_config.random_seed = seed
     try:
         runs = build_runs_for_scenario(
             test_case_keyword,

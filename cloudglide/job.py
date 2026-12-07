@@ -11,7 +11,7 @@ class Job:
     query_id: int
     start: float         # Job arrival time (ms)
     cpu_time: float      # Total CPU time required (ms)
-    data_scanned: float  # Total data scanned (bytes)
+    data_scanned: float  # Total data scanned (MB)
     scale_factor: float  # Scale factor affecting shuffle size
 
     # Derived fields (initialized after basic init)
