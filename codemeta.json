@@ -4,6 +4,7 @@
   "name": "CloudGlide",
   "description": "CloudGlide is a Python-based simulation framework for analyzing and benchmarking different data-processing architectures and configurations.",
   "version": "1.0.0",
+  "identifier": "https://doi.org/10.5281/zenodo.24954507",
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/mikegeo98/cloudglide_olap",
   "issueTracker": "https://github.com/mikegeo98/cloudglide_olap/issues",

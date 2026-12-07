@@ -1,5 +1,7 @@
 # CloudGlide: A Multi-Architecture Simulation Framework
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24954507.svg)](https://doi.org/10.5281/zenodo.24954507)
+
 **CloudGlide** is a Python-based simulation framework for analyzing and benchmarking different data-processing architectures and configurations. It supports:
 
 - **Multiple Architectures** (e.g., classic data warehouse, autoscaling DW, QaaS, etc.)  
@@ -298,6 +300,10 @@ By running `python use_cases.py <example_name>`, you can reproduce these scenari
 If you use CloudGlide, please cite:
 
 > Michail Georgoulakis Misegiannis, Daniel Ritter, Viktor Leis, and Jana Giceva. *CloudGlide: Deconstructing the Landscape of Cloud-Based Analytics.* PVLDB, 18(13): 5638–5651, 2025. [doi:10.14778/3773731.3773739](https://doi.org/10.14778/3773731.3773739)
+
+To cite the software itself (simulator, datasets and reproduction notebook), use the Zenodo DOI, which always resolves to the latest release:
+
+> Michail Georgoulakis Misegiannis, Lukas Weingand, Daniel Ritter, Viktor Leis, and Jana Giceva. *CloudGlide.* Zenodo. [doi:10.5281/zenodo.24954507](https://doi.org/10.5281/zenodo.24954507)
 
 Machine-readable metadata is in [codemeta.json](codemeta.json).
 
