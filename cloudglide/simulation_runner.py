@@ -2,6 +2,7 @@
 import logging
 from dataclasses import dataclass
 import os
+import random
 
 import psutil
 from cloudglide.execution_model import schedule_jobs
@@ -232,6 +233,8 @@ def run_simulation(
 
     for run in runs:
         config = run.config.copy()
+        # Seed per run so every run is reproducible independently of run order.
+        random.seed(config.random_seed)
         arch = run.architecture.value if isinstance(run.architecture, ArchitectureType) else run.architecture
         sched = run.scheduling_policy
         node = run.nodes

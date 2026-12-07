@@ -2,19 +2,20 @@
 
 ## Overview
 
-Comprehensive test suite with **112 tests** covering validation, execution, scheduling, and scaling.
+Test suite with **97 tests** covering validation, execution, query processing, scheduling, scaling and end-to-end runs.
 
-## Test Results: 89/112 Passing (79%)
+## Test Results: 97/97 Passing
 
-| Test File | Tests | Passing | Status |
-|-----------|-------|---------|--------|
-| `test_validation.py` | 28 | 28 | ✅ 100% |
-| `test_query_processing_model.py` | 17 | 17 | ✅ 100% |
-| `test_execution_model.py` | 15 | 15 | ✅ 100% |
-| `test_scheduling_model_fixed.py` | 12 | 12 | ✅ 100% |
-| `test_scaling_model_fixed.py` | 13 | 11 | ⚠️ 85% |
-| `test_scheduling_model.py` (legacy) | 24 | 2 | ⚠️ 8% |
-| `test_scaling_model.py` (legacy) | 17 | 4 | ⚠️ 24% |
+Verified December 2026 with Python 3.12.13 and the pinned `requirements.txt`.
+
+| Test File | Tests | Passing |
+|-----------|-------|---------|
+| `test_validation.py` | 27 | 27 |
+| `test_execution_model.py` | 18 | 18 |
+| `test_query_processing_model.py` | 17 | 17 |
+| `test_scaling_model_fixed.py` | 13 | 13 |
+| `test_scheduling_model_fixed.py` | 12 | 12 |
+| `test_integration.py` | 10 | 10 |
 
 ## Quick Start
 
@@ -34,21 +35,16 @@ python -m pytest tests/test_execution_model.py -v
 # Scheduling (100% passing)
 python -m pytest tests/test_scheduling_model_fixed.py -v
 
-# Scaling (85% passing)
+# Scaling
 python -m pytest tests/test_scaling_model_fixed.py -v
 
 # Query Processing (100% passing)
 python -m pytest tests/test_query_processing_model.py -v
 ```
 
-### Run Only Passing Tests
-```bash
-python -m pytest tests/test_validation.py tests/test_execution_model.py tests/test_query_processing_model.py tests/test_scheduling_model_fixed.py -v
-```
-
 ## Test Coverage by Module
 
-### ✅ validation.py (28 tests - 100% passing)
+### ✅ validation.py (27 tests)
 - CSV schema validation
 - CSV data validation (negative values, NaN, type errors)
 - Simulation configuration validation
@@ -56,7 +52,7 @@ python -m pytest tests/test_validation.py tests/test_execution_model.py tests/te
 - Scaling configuration validation
 - Execution parameters validation
 
-### ✅ execution_model.py (15 tests - 100% passing)
+### ✅ execution_model.py (18 tests)
 - State initialization for all 6 architectures
 - Cost calculation and tracking
 - Autoscaling hooks (DWaaS, Elastic Pool)
@@ -64,7 +60,7 @@ python -m pytest tests/test_validation.py tests/test_execution_model.py tests/te
 - Metrics collection and reporting
 - Edge cases (missing files, zero hit rates)
 
-### ✅ query_processing_model.py (17 tests - 100% passing)
+### ✅ query_processing_model.py (17 tests)
 - Memory tier assignment (DRAM/SSD/S3)
 - Cache warmup progression
 - I/O simulation (DWaaS, QaaS)
@@ -72,7 +68,7 @@ python -m pytest tests/test_validation.py tests/test_execution_model.py tests/te
 - Core allocation algorithms
 - Job finalization and estimators
 
-### ✅ scheduling_model.py (12 tests - 100% passing)
+### ✅ scheduling_model.py (12 tests)
 - FCFS (First-Come-First-Served) scheduling
 - SJF (Shortest Job First) scheduling
 - LJF (Longest Job First) scheduling
@@ -80,25 +76,15 @@ python -m pytest tests/test_validation.py tests/test_execution_model.py tests/te
 - Concurrency limit enforcement
 - Edge cases (zero cores, large queues, zero delta time)
 
-### ⚠️ scaling_model.py (11/13 tests - 85% passing)
-- Queue-based autoscaling ✅
-- Reactive autoscaling ✅
-- Predictive autoscaling ✅
-- Elastic Pool VPU scaling (2 failures - API mismatch)
-- Edge cases ✅
+### ✅ scaling_model.py (13 tests)
+- Queue-based autoscaling
+- Reactive autoscaling
+- Predictive autoscaling
+- Elastic Pool VPU scaling
+- Edge cases
 
-## Test Organization
-
-### Recommended Test Files (Use These)
-- ✅ `test_validation.py` - All validation logic
-- ✅ `test_execution_model.py` - Execution and state management
-- ✅ `test_query_processing_model.py` - I/O, CPU, memory simulation
-- ✅ `test_scheduling_model_fixed.py` - Scheduling with correct API
-- ✅ `test_scaling_model_fixed.py` - Autoscaling with correct API
-
-### Legacy Test Files (Reference Only)
-- ⚠️ `test_scheduling_model.py` - Original tests (API mismatch)
-- ⚠️ `test_scaling_model.py` - Original tests (API mismatch)
+### ✅ test_integration.py (10 tests)
+- End-to-end simulation runs
 
 ## Test Fixtures
 
@@ -158,18 +144,6 @@ class TestFeatureName:
 4. Test both success and failure paths
 5. Include edge cases (empty, zero, negative, None)
 
-## Known Issues
-
-### Elastic Pool Tests (2 failures)
-- `test_elastic_pool_scale_basic`
-- `test_elastic_pool_empty_queues`
-- **Cause:** `autoscaling_ec()` API doesn't accept `base_n` parameter
-- **Fix:** Check actual API signature and update tests
-
-### Legacy Tests (41 tests with low pass rate)
-- **Cause:** API signatures changed since tests were written
-- **Solution:** Use `_fixed.py` versions instead
-
 ## CI/CD Integration
 
 ### GitHub Actions Example
@@ -184,7 +158,7 @@ jobs:
       - uses: actions/setup-python@v2
         with:
           python-version: '3.10'
-      - run: pip install -r requirements.txt pytest pytest-cov
+      - run: pip install -r requirements.txt pytest-cov
       - run: pytest tests/ --cov=cloudglide --cov-report=xml
       - uses: codecov/codecov-action@v2
 ```
@@ -209,12 +183,6 @@ python -m pytest --collect-only tests/
 pip install pytest-xdist
 pytest tests/ -n auto
 ```
-
-## Documentation
-
-For detailed information about the improvements, see:
-- **[IMPROVEMENTS.md](../IMPROVEMENTS.md)** - Comprehensive documentation
-- **[FINAL_SUMMARY.md](../FINAL_SUMMARY.md)** - Executive summary
 
 ## Questions or Issues?
 

@@ -60,9 +60,21 @@ The framework is designed for research experiments, allowing you to define test 
    cd cloudglide_olap
     ```
 
-2. Install Dependencies
+2. Install Dependencies (Python ≥ 3.10; versions are pinned)
     ```bash
     pip install -r requirements.txt
+    ```
+
+3. Or use the container, which installs exactly the pinned environment
+    ```bash
+    docker build -t cloudglide .
+    docker run --rm cloudglide                    # runs the test suite
+    docker run --rm cloudglide python main.py tpch_all cloudglide/simulations/tpch.json
+    ```
+
+4. Run the tests
+    ```bash
+    python -m pytest tests -q
     ```
 
 ## 3. Configuration and Input Files
@@ -74,12 +86,9 @@ The framework is designed for research experiments, allowing you to define test 
 - **Cost constants** such as `COST_PER_RPU_HOUR` or `COST_PER_SLOT_HOUR`.
 - **Default simulation parameters** (e.g., `DEFAULT_MAX_DURATION`).
 
-**Dataset CSV files** (e.g., `tpch_all_runs.csv`) are stored in the `cloudglide/datasets` directory. Each CSV contains query-related fields such as:
-- **job_id**
-- **start time**
-- **CPU time**
-- **data scanned**
-- and more...
+**Dataset CSV files** (e.g., `tpch_all_runs.csv`) are stored in the `cloudglide/datasets` directory. Each row is one query arrival, with `database_id`, `scale_factor`, `query_id`, `start` (ms), `cpu_time` (ms) and `data_scanned` (MB). See [cloudglide/datasets/README.md](cloudglide/datasets/README.md) for every file and column.
+
+**Paper results and figures** are in [results/](results/). [results/README.md](results/README.md) maps each paper figure to its inputs and plotting code.
 
 **JSON simulation specs** (e.g., `tpch.json`) live in `cloudglide/simulations/` and follow a flattened, web-friendly schema:
 
@@ -192,7 +201,7 @@ Example:
 The primary entry point is **`main.py`**. Below is the standard usage, focusing on the core parameters:
 
 ```css
-python main.py <test_case_keyword> <json_file_path> [--benchmark] [--benchmark_file BENCHMARK_FILE] [--output_prefix PREFIX]
+python main.py <test_case_keyword> <json_file_path> [--benchmark] [--benchmark_file BENCHMARK_FILE] [--output_prefix PREFIX] [--seed N]
 ```
 
 - **`test_case_keyword`**: The key that appears in your JSON scenario file.  
@@ -203,6 +212,9 @@ python main.py <test_case_keyword> <json_file_path> [--benchmark] [--benchmark_f
 - `--benchmark`: Enable benchmarking mode (see Benchmarking section).
 - `--benchmark_file`: Path to a JSON file containing expected metrics for each scenario. Defaults to `benchmark_data.json`.
 - `--output_prefix`: Prefix for generated CSV output. Defaults to `cloudglide/output_simulation/simulation`.
+- `--seed`: Random seed. It overrides `random_seed` from the JSON `defaults.simulation` block, which defaults to 42.
+
+**Reproducibility.** The simulator draws random numbers for cache-tier hits and spot-instance interruptions. The global random generator is reseeded with `random_seed` at the start of every run, so the same JSON and seed always give identical output files, whatever order the runs are in.
 
 ### Example Command (Standard Run)
 
@@ -278,6 +290,18 @@ Below is a quick overview of each supported use case:
 By running `python use_cases.py <example_name>`, you can reproduce these scenarios, generate CSV outputs under `cloudglide/output_simulation/`, and view any generated plots or metrics.
 
 ---
+
+## Citation
+
+If you use CloudGlide, please cite:
+
+> Michail Georgoulakis Misegiannis, Daniel Ritter, Viktor Leis, and Jana Giceva. *CloudGlide: Deconstructing the Landscape of Cloud-Based Analytics.* PVLDB, 18(13): 5638–5651, 2025. [doi:10.14778/3773731.3773739](https://doi.org/10.14778/3773731.3773739)
+
+Machine-readable metadata is in [codemeta.json](codemeta.json).
+
+## License
+
+Code: [MIT](LICENSE). Datasets and results (`cloudglide/datasets/`, `results/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ### Questions or Support
 

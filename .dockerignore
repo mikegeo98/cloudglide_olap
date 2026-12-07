@@ -1,0 +1,15 @@
+.git
+**/__pycache__
+**/.ipynb_checkpoints
+.DS_Store
+.claude
+frontend/node_modules
+frontend/.next
+cloudglide/output_simulation
+cloudglide/output_visual
+output
+*.pptx
+/*.pdf
+*.drawio
+vldb_revision
+model_data

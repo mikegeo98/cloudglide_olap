@@ -1,0 +1,110 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "CloudGlide",
+  "description": "CloudGlide is a Python-based simulation framework for analyzing and benchmarking different data-processing architectures and configurations.",
+  "version": "1.0.0",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/mikegeo98/cloudglide_olap",
+  "issueTracker": "https://github.com/mikegeo98/cloudglide_olap/issues",
+  "programmingLanguage": [
+    {
+      "@type": "ComputerLanguage",
+      "name": "Python",
+      "version": ">=3.10"
+    },
+    {
+      "@type": "ComputerLanguage",
+      "name": "TypeScript"
+    },
+    {
+      "@type": "ComputerLanguage",
+      "name": "SQL"
+    }
+  ],
+  "runtimePlatform": "Python 3.10+",
+  "softwareRequirements": [
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "adjustText",
+    "psutil",
+    "jsonschema"
+  ],
+  "keywords": [
+    "cloud analytics",
+    "OLAP",
+    "data warehouse as a service",
+    "query as a service",
+    "simulation",
+    "autoscaling",
+    "cost modelling"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Michail",
+      "familyName": "Georgoulakis Misegiannis",
+      "email": "geom@in.tum.de",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Technische Universität München"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Lukas",
+      "familyName": "Weingand",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Technische Universität München"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Daniel",
+      "familyName": "Ritter",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "SAP"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Viktor",
+      "familyName": "Leis",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Technische Universität München"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Jana",
+      "familyName": "Giceva",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Technische Universität München"
+      }
+    }
+  ],
+  "maintainer": {
+    "@type": "Person",
+    "givenName": "Michail",
+    "familyName": "Georgoulakis Misegiannis",
+    "email": "geom@in.tum.de"
+  },
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "CloudGlide: Deconstructing the Landscape of Cloud-Based Analytics",
+    "identifier": "https://doi.org/10.14778/3773731.3773739",
+    "isPartOf": {
+      "@type": "PublicationVolume",
+      "volumeNumber": "18",
+      "name": "Proceedings of the VLDB Endowment"
+    },
+    "datePublished": "2025"
+  },
+  "developmentStatus": "active"
+}
