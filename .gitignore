@@ -29,3 +29,8 @@ simulation.log
 
 # Raw measurement runs kept offline
 /results/figure_17/
+/results/query1_concurrent*.csv
+/results/concurrency1.csv
+/results/concurrency2.csv
+/results/scaled_output_stable.csv
+/results/models.csv

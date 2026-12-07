@@ -1,6 +1,6 @@
 """
 Compare CloudGlide FaaS simulation results against Lambda ground truth.
-Usage: python compare_faas_ground_truth.py
+Usage (from the repository root): python tests/compare_faas_ground_truth.py
 """
 
 import csv

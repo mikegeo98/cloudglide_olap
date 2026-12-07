@@ -63,7 +63,7 @@ errors are `*_re`.
 Two CSV layouts are used.
 
 **Measured runs on real cloud systems** (e.g. `figure_4/*/*.csv`, `figure_9/measured_*.csv`,
-`figure_10/redsless*f.csv`, `query1_concurrent*.csv`):
+`figure_10/redsless*f.csv`):
 
 | Column | Unit | Meaning |
 |---|---|---|
@@ -98,17 +98,11 @@ Cloud Analytics Benchmark (CAB) query-stream format: stream-level `database_id`,
 `scale_factor`, `pattern_id`, total `cpu_time` budget and `query_count`, then a
 `queries` list of `{query_id, start (ms), arguments}`.
 
-**Estimator tables** (`figure_7_and_8/*_resource_requirements_plus_estimates.csv`, `models.csv`, `figure_7_and_8/sheet_*.csv`):
+**Estimator tables** (`figure_7_and_8/*_resource_requirements_plus_estimates.csv`, `figure_7_and_8/sheet_*.csv`):
 one row per TPC-H / TPC-DS query, with the measured wall-clock time (`runtime_s`,
 `exec_wallclock_s`, s), CPU (`total_cpu_sec`, s), scan and shuffle volume
 (`total_scan_mb`, `shuffle_mb`, MB), each estimator's prediction (`*_estimate`, s) and
 its error (`*_qerror`, q-error; `*_rel_error`, relative).
-
-## Other files
-
-`cab.csv`, `cabby.csv`, `concurrency{1,2}.csv`, `scaled_output_stable.csv` are input
-traces (same schema as `cloudglide/datasets/README.md`) kept with the results they
-produced.
 
 ## Experimental set-up
 

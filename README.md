@@ -216,6 +216,8 @@ python main.py <test_case_keyword> <json_file_path> [--benchmark] [--benchmark_f
 
 **Reproducibility.** The simulator draws random numbers for cache-tier hits and spot-instance interruptions. The global random generator is reseeded with `random_seed` at the start of every run, so the same JSON and seed always give identical output files, whatever order the runs are in.
 
+Every scenario parameter, per architecture, is documented in [PARAMETERS_GUIDE.md](PARAMETERS_GUIDE.md); [SIMULATION_GUIDE.md](SIMULATION_GUIDE.md) walks through writing and running scenario files.
+
 ### Example Command (Standard Run)
 
 ```bash

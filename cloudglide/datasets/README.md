@@ -33,7 +33,6 @@ were then generated on top of the measured per-query costs.
 | 1, 3, 4 | `cab_10_4.csv`, `cab_10_20.csv`, `cab_20_4.csv` | Cloud Analytics Benchmark (CAB) multi-tenant workloads, 5 272 queries each. |
 | 2 | `cabby.csv` | CAB variant |
 | 16–20 | `qs{0..4}_40_4f.csv` | The five synthetic query streams (workload patterns) used in the paper's workload-pattern experiments (see `results/figure_6/`) |
-| – | `qs{0..4}_{10,40}_{1,4,10}f.csv` | Further variants of the five streams. |
 | 21 | `pattern_2_50f.csv` | Variant of pattern 2 |
 | 22 | `tenk.csv` | Minimal two-row smoke-test trace |
 | 23 | `faas_tpch_sf85.csv` | TPC-H SF 85 queries for the FaaS architecture experiments |
