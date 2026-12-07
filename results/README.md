@@ -58,17 +58,12 @@ estimator's q-error column is named after the estimator itself (`summed`, `cpu_o
 `powermean`, `max_offset`, `powermean_offset`, `multiwave_offset`), and the relative
 errors are `*_re`.
 
-### Post-processing script in `figure_17/winners/cab/`
-
-- `steady/convert_to_int.py` rounds `query_duration` and `query_duration_with_queue`
-  down to integers and writes `*_int.csv`.
-
 ## File schemas
 
 Two CSV layouts are used.
 
 **Measured runs on real cloud systems** (e.g. `figure_4/*/*.csv`, `figure_9/measured_*.csv`,
-`figure_10/redsless*f.csv`, `figure_17/winners/pattern*/*.csv`, `query1_concurrent*.csv`):
+`figure_10/redsless*f.csv`, `query1_concurrent*.csv`):
 
 | Column | Unit | Meaning |
 |---|---|---|
@@ -82,7 +77,7 @@ Two CSV layouts are used.
 | `Data Scanned`, `cpu_time` | MB, ms | Where present: scan volume and CPU work of the query |
 
 **Simulator output** (written by `main.py`, see `write_to_csv` in
-`cloudglide/visual_model.py`; e.g. `figure_17/winners/cab/steady_qaas.csv`):
+`cloudglide/visual_model.py`):
 
 | Column | Unit | Meaning |
 |---|---|---|
